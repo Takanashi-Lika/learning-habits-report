@@ -36,25 +36,39 @@
 </div>
 
 <script>
-  // --- 图表1：学习时长配置 ---
+  // --- 图表1：日均学习时长配置 (数据来源：问卷Q2) ---
+  // 样本总数 N=75
+  // <1h: 21人, 1-2h: 24人, 2-4h: 20人, >4h: 10人
   var chart1 = echarts.init(document.getElementById('chart1'));
   var option1 = {
     tooltip: { trigger: 'axis' },
-    xAxis: { type: 'category', data: ['<1小时', '1-2小时', '2-4小时', '>4小时'] },
+    grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+    xAxis: { 
+      type: 'category', 
+      data: ['<1小时', '1-2小时', '2-4小时', '>4小时'],
+      axisLabel: { interval: 0 }
+    },
     yAxis: { type: 'value', name: '人数' },
     series: [{
-      data: [15, 42, 88, 55], // ⚠ 等你收集完问卷，把这行数字改成真实的
+      data: [21, 24, 20, 10], 
       type: 'bar',
-      itemStyle: { color: '#5470C6' },
-      label: { show: true, position: 'top' }
+      itemStyle: { 
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          { offset: 0, color: '#83bff6' },
+          { offset: 0.5, color: '#188df0' },
+          { offset: 1, color: '#188df0' }
+        ])
+      },
+      label: { show: true, position: 'top', formatter: '{c}人' }
     }]
   };
   chart1.setOption(option1);
 
-  // --- 图表2：分心频率配置 ---
+  // --- 图表2：分心频率调查 (数据来源：问卷Q5) ---
+  // 几乎不看: 11人, 30-60分: 30人, 15-30分: 23人, <15分: 11人
   var chart2 = echarts.init(document.getElementById('chart2'));
   var option2 = {
-    tooltip: { trigger: 'item' },
+    tooltip: { trigger: 'item', formatter: '{b}: {c}人 ({d}%)' },
     legend: { bottom: '0%' },
     series: [{
       name: '分心频率',
@@ -63,16 +77,17 @@
       avoidLabelOverlap: false,
       itemStyle: { borderRadius: 10, borderColor: '#fff', borderWidth: 2 },
       data: [
-        { value: 30, name: '几乎不看' },
-        { value: 58, name: '每30-60分钟' }, // ⚠ 这里也要替换成真实数据
-        { value: 72, name: '每15-30分钟' },
-        { value: 40, name: '每15分钟内' }
+        { value: 11, name: '几乎不看' },
+        { value: 30, name: '每30-60分钟' }, 
+        { value: 23, name: '每15-30分钟' },
+        { value: 11, name: '每15分钟内' }
       ]
     }]
   };
   chart2.setOption(option2);
 
-  // 自适应屏幕大小
+  // 结论部分的动态渲染（可选，直接在HTML写死也可以，这里不用动）
+  
   window.addEventListener('resize', function() {
     chart1.resize();
     chart2.resize();
